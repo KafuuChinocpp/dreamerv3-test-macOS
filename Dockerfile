@@ -23,19 +23,29 @@ ENV PATH="/venv/bin:$PATH"
 RUN pip install -U pip setuptools
 
 # Envs
-RUN wget -O - https://gist.githubusercontent.com/danijar/ca6ab917188d2e081a8253b3ca5c36d3/raw/install-dmlab.sh | sh
-RUN pip install ale_py==0.9.0 autorom[accept-rom-license]==0.6.1
-RUN pip install procgen_mirror
+# DMLab install is disabled on Apple Silicon / arm64 because the script
+# downloads x86_64 bazel and fails during docker build.
+# RUN wget -O - https://gist.githubusercontent.com/danijar/ca6ab917188d2e081a8253b3ca5c36d3/raw/install-dmlab.sh | sh
+
+# Atari
+# RUN pip install ale_py autorom[accept-rom-license]==0.6.1
+
+# ProcGen
+# RUN pip install procgen_mirror
+
 RUN pip install crafter
 RUN pip install dm_control
 RUN pip install memory_maze
 ENV MUJOCO_GL=egl
-RUN apt-get update && apt-get install -y openjdk-8-jdk && apt-get clean
-RUN pip install https://github.com/danijar/minerl/releases/download/v0.4.4-patched/minerl_mirror-0.4.4-cp311-cp311-linux_x86_64.whl
-RUN chown -R 1000:root /venv/lib/python3.11/site-packages/minerl
+
+# Minecraft
+# RUN apt-get update && apt-get install -y openjdk-8-jdk && apt-get clean
+# RUN pip install https://github.com/danijar/minerl/releases/download/v0.4.4-patched/minerl_mirror-0.4.4-cp311-cp311-linux_x86_64.whl
+# RUN chown -R 1000:root /venv/lib/python3.11/site-packages/minerl
 
 # Requirements
-RUN pip install jax[cuda]==0.5.0
+# RUN pip install jax[cuda]==0.5.0
+RUN pip install "jax==0.4.33" "jaxlib==0.4.33"
 COPY requirements.txt requirements.txt
 RUN pip install -r requirements.txt
 

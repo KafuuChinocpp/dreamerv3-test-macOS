@@ -1,7 +1,4 @@
-.pytest_cache
-dist
+logdir/
 __pycache__/
-*.py[cod]
-*.egg-info
-MUJOCO_LOG.TXT
-;
+*.pyc
+.DS_Store

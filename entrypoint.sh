@@ -3,8 +3,8 @@ set -e
 # ldconfig
 
 echo 'PIP freeze (subset):'
-pip freeze | grep nvidia
-pip freeze | grep jax
+pip freeze | grep nvidia || true
+pip freeze | grep jax || true
 
 echo GCP instance:
 echo "Name:     $(curl -s -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/name || echo NA)"
